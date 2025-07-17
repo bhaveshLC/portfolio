@@ -1,51 +1,53 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { useEffect, useRef, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from "lucide-react"
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react";
 
 export function Contact() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
-  })
-  const sectionRef = useRef<HTMLElement>(null)
+  });
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true)
+          setIsVisible(true);
         }
       },
-      { threshold: 0.1 },
-    )
+      { threshold: 0.1 }
+    );
 
     if (sectionRef.current) {
-      observer.observe(sectionRef.current)
+      observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Form submitted:", formData)
-    setFormData({ name: "", email: "", message: "" })
-  }
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    setFormData({ name: "", email: "", message: "" });
+  };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
-    })
-  }
+    });
+  };
 
   const contactInfo = [
     {
@@ -66,7 +68,7 @@ export function Contact() {
       value: "Pune, India",
       link: "#",
     },
-  ]
+  ];
 
   const socialLinks = [
     {
@@ -81,8 +83,7 @@ export function Contact() {
       url: "https://www.linkedin.com/in/bhavesh-chaudhari-31b899221/",
       color: "hover:text-blue-600",
     },
-   
-  ]
+  ];
 
   return (
     <section id="contact" ref={sectionRef} className="pt-20 pb-5 px-6">
@@ -99,10 +100,13 @@ export function Contact() {
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             <div className="space-y-8">
               <div>
-                <h3 className="text-2xl font-bold mb-6 text-slate-800 dark:text-slate-200">{"Let's work together!"}</h3>
+                <h3 className="text-2xl font-bold mb-6 text-slate-800 dark:text-slate-200">
+                  {"Let's work together!"}
+                </h3>
                 <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-                  I'm always interested in new opportunities and exciting projects. Whether you have a question or just
-                  want to say hi, feel free to reach out!
+                  I'm always interested in new opportunities and exciting
+                  projects. Whether you have a question or just want to say hi,
+                  feel free to reach out!
                 </p>
               </div>
 
@@ -113,7 +117,9 @@ export function Contact() {
                       <info.icon className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-800 dark:text-slate-200">{info.title}</h4>
+                      <h4 className="font-semibold text-slate-800 dark:text-slate-200">
+                        {info.title}
+                      </h4>
                       <a
                         href={info.link}
                         className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
@@ -126,7 +132,9 @@ export function Contact() {
               </div>
 
               <div className="pt-8">
-                <h4 className="font-semibold text-slate-800 dark:text-slate-200 mb-4">Follow me on social media</h4>
+                <h4 className="font-semibold text-slate-800 dark:text-slate-200 mb-4">
+                  Follow me on social media
+                </h4>
                 <div className="flex gap-4">
                   {socialLinks.map((social, index) => (
                     <a
@@ -198,5 +206,5 @@ export function Contact() {
         </div>
       </div>
     </section>
-  )
+  );
 }

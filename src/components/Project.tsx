@@ -1,39 +1,40 @@
-"use client"
+"use client";
 
-import { useEffect, useRef, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ExternalLink, Github } from "lucide-react"
+import { useEffect, useRef, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Github } from "lucide-react";
 
 export function Projects() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true)
+          setIsVisible(true);
         }
       },
-      { threshold: 0.1 },
-    )
+      { threshold: 0.1 }
+    );
 
     if (sectionRef.current) {
-      observer.observe(sectionRef.current)
+      observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   const projects = [
     {
       title: "E-Commerce Platform",
       description:
         "A full-stack e-commerce application with user authentication, product management, shopping cart, and payment integration.",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=200&fit=crop",
-      technologies: ["React.js", "Node.js", "MongoDB", "Express.js" ],
+      image:
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=200&fit=crop",
+      technologies: ["React.js", "Node.js", "MongoDB", "Express.js"],
       githubUrl: "https://github.com/bhaveshLC",
       featured: false,
     },
@@ -41,33 +42,49 @@ export function Projects() {
       title: "Task Management App",
       description:
         "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=200&fit=crop",
-      technologies: ["React.js", "Zustand", "Shadcn","TailwindCSS"],
+      image:
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=200&fit=crop",
+      technologies: ["React.js", "Zustand", "Shadcn", "TailwindCSS"],
       githubUrl: "https://github.com/bhaveshLC/React-shadcn",
       featured: false,
     },
-{
-  title: "Invoice Generator and Expense Tracker",
-  description:
-    "A web-based application that allows users to generate professional invoices and track expenses efficiently. Features include dynamic form handling, PDF generation, and real-time expense summaries.",
-  image: "./invoice.jpg",
-  technologies: ["Angular", "TypeScript",  "Tailwind CSS",   "Node.js",  "Express.js",   "MongoDB",   "Puppeteer", "Chart.js", "ExcelJS", 
-],
-  githubUrl: "https://github.com/bhaveshLC/Invoice_generator_expense_tractor", 
-  featured: false
-},
+    {
+      title: "Invoice Generator and Expense Tracker",
+      description:
+        "A web-based application that allows users to generate professional invoices and track expenses efficiently. Features include dynamic form handling, PDF generation, and real-time expense summaries.",
+      image: "./invoice.jpg",
+      technologies: [
+        "Angular",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Puppeteer",
+        "Chart.js",
+        "ExcelJS",
+      ],
+      githubUrl:
+        "https://github.com/bhaveshLC/Invoice_generator_expense_tractor",
+      featured: false,
+    },
     {
       title: "Blog Platform",
-      description: "A modern blog platform with content management, user authentication, and comment system.",
+      description:
+        "A modern blog platform with content management, user authentication, and comment system.",
       image: "./blog.jpg",
       technologies: ["React.js", "Appwrite", "TailwindCSS", "Rich Text Editor"],
       githubUrl: "https://github.com/bhaveshLC/react-blog",
       featured: false,
     },
-  ]
+  ];
 
   return (
-    <section id="projects" ref={sectionRef} className="py-20 px-6 bg-slate-50 dark:bg-slate-800/50">
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="py-20 px-6 bg-slate-50 dark:bg-slate-800/50"
+    >
       <div className="container mx-auto">
         <div
           className={`transition-all duration-1000 ${
@@ -106,7 +123,9 @@ export function Projects() {
                 </CardHeader>
 
                 <CardContent className="space-y-4">
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{project.description}</p>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {project.description}
+                  </p>
 
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech, techIndex) => (
@@ -121,7 +140,11 @@ export function Projects() {
                   </div>
 
                   <div className="flex gap-4 pt-4">
-                    <Button variant="outline" size="sm" className="group/btn bg-transparent">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="group/btn bg-transparent"
+                    >
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -148,8 +171,17 @@ export function Projects() {
           </div>
 
           <div className="text-center mt-12">
-            <Button variant="outline" size="lg" className="group bg-transparent">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="flex items-center">
+            <Button
+              variant="outline"
+              size="lg"
+              className="group bg-transparent"
+            >
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center"
+              >
                 <Github className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-200" />
                 View All Projects on GitHub
               </a>
@@ -158,5 +190,5 @@ export function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }

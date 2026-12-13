@@ -1,11 +1,14 @@
+import { name, navigation } from "@/lib/portfolio"
+import { SocialLinks } from "./PortfolioUI"
 
-const Footer = () => {
-  return (
-  <footer className="mt-20 py-4 border-t border-slate-200 dark:border-slate-700">
-        <div className="text-center text-slate-600 dark:text-slate-400">
-          <p>&copy; {new Date().getFullYear()} Bhavesh Chaudhari. All rights reserved.</p>
-        </div>
-      </footer>  )
+export default function Footer() {
+  return <footer className="site-footer">
+    <div className="shell footer-inner">
+      <p>© {new Date().getFullYear()} {name}</p>
+      <nav aria-label="Footer">
+        {navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}
+      </nav>
+      <SocialLinks />
+    </div>
+  </footer>
 }
-
-export default Footer

@@ -1,5 +1,6 @@
 import { About } from "./components/About"
 import { Contact } from "./components/Contact"
+import { Education } from "./components/Education"
 import { Experience } from "./components/Experience"
 import Footer from "./components/Footer"
 import { Header } from "./components/Header"
@@ -7,22 +8,21 @@ import { Hero } from "./components/Hero"
 import { Projects } from "./components/Project"
 import { Skills } from "./components/Skill"
 
-
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />
         <Experience />
         <Projects />
+        <Education />
         <Contact />
-        <Footer />
       </main>
-    </div>
+      <Footer />
+    </>
   )
 }
-
-export default App
